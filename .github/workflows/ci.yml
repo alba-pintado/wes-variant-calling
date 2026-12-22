@@ -3,7 +3,9 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
-    defaults: { run: { shell: bash -el {0} } }
+    defaults:
+      run:
+        shell: bash -el {0}
     steps:
       - uses: actions/checkout@v4
       - uses: conda-incubator/setup-miniconda@v3
@@ -25,4 +27,6 @@ jobs:
           grep -q "| germline | 40 | 0 | 0" results/report/PT01.summary.md
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: results, path: results/report/ }
+        with:
+          name: results
+          path: results/report/
