@@ -1,5 +1,7 @@
 # wes-variant-calling
 
+<p align="center"><img src="docs/banner.png" alt="Project banner" width="100%"></p>
+
 [![CI](https://github.com/alba-pintado/wes-variant-calling/actions/workflows/ci.yml/badge.svg)](https://github.com/alba-pintado/wes-variant-calling/actions/workflows/ci.yml)
 ![Snakemake](https://img.shields.io/badge/snakemake-≥8-EC6C97)
 ![GATK](https://img.shields.io/badge/GATK-4.6-7A2048)
