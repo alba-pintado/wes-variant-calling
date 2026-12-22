@@ -21,7 +21,7 @@ During the Genomics I course (CNIO) we analysed a stage-IV **lung squamous cell 
 ## Quick start
 ```bash
 git clone https://github.com/alba-pintado/wes-variant-calling && cd wes-variant-calling
-mamba create -n snakemake -c conda-forge -c bioconda snakemake && conda activate snakemake
+mamba create -n snakemake -c conda-forge -c bioconda snakemake pandas && conda activate snakemake
 snakemake --use-conda --cores 4          # runs on the bundled synthetic test data (~1 min)
 ```
 Outputs land in `results/`:

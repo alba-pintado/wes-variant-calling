@@ -15,7 +15,7 @@ jobs:
           channel-priority: strict
           activate-environment: snakemake
       - name: Install Snakemake
-        run: conda install -y -c conda-forge -c bioconda snakemake-minimal
+        run: conda install -y -c conda-forge -c bioconda snakemake-minimal pandas
       - name: Lint
         run: snakemake --lint || true
       - name: Run workflow on synthetic test data
