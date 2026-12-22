@@ -26,7 +26,7 @@ jobs:
           cat results/report/PT01.summary.md
           grep -q "| somatic | 25 | 0 | 0" results/report/PT01.summary.md
           grep -q "| germline | 40 | 0 | 0" results/report/PT01.summary.md
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: results
