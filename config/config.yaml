@@ -1,0 +1,24 @@
+# ── wes-variant-calling configuration ─────────────────────────────────────────
+samples: config/samples.tsv          # sample sheet: sample, patient, type (tumor|normal), fq1, fq2
+
+reference:
+  fasta: .test/data/ref.fa           # GRCh38 FASTA in a real analysis
+  known_sites: .test/data/known_sites.vcf   # dbSNP / Mills+1000G for BQSR
+
+truth:                                # optional: benchmark against a truth set (synthetic data, GIAB…)
+  germline: .test/data/truth_germline.vcf
+  somatic: .test/data/truth_somatic.vcf
+
+intervals: ""                         # exome capture BED (empty = whole contigs)
+
+filters:
+  germline:                           # GATK hard filters (SNVs)
+    - {name: lowDP,   expr: "DP < 20"}
+    - {name: lowQUAL, expr: "QUAL < 20"}
+    - {name: QD2,     expr: "QD < 2.0"}
+    - {name: FS60,    expr: "FS > 60.0"}
+  somatic:
+    - {name: lowDP,   expr: "DP < 20"}
+
+threads:
+  bwa: 4

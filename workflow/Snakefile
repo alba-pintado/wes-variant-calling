@@ -1,0 +1,29 @@
+"""
+wes-variant-calling · tumour-normal exome analysis following GATK Best Practices
+FASTQ → QC → BWA-MEM → markdup → BQSR → HaplotypeCaller (germline) + Mutect2 (somatic)
+      → hard filters → benchmark vs truth → report
+"""
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+SAMPLES = pd.read_csv(config["samples"], sep="\t", dtype=str).set_index("sample", drop=False)
+PATIENTS = sorted(SAMPLES.patient.unique())
+REF = config["reference"]["fasta"]
+
+def sample_of(patient, kind):
+    s = SAMPLES[(SAMPLES.patient == patient) & (SAMPLES.type == kind)]
+    return s.index[0]
+
+include: "rules/common.smk"
+include: "rules/qc.smk"
+include: "rules/align.smk"
+include: "rules/calling.smk"
+include: "rules/report.smk"
+
+rule all:
+    input:
+        "results/qc/multiqc_report.html",
+        expand("results/variants/{patient}.germline.pass.vcf.gz", patient=PATIENTS),
+        expand("results/variants/{patient}.somatic.pass.vcf.gz", patient=PATIENTS),
+        expand("results/report/{patient}.summary.md", patient=PATIENTS),

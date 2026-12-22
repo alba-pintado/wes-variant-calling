@@ -1,0 +1,29 @@
+##fileformat=VCFv4.2
+##contig=<ID=chrT,length=60000>
+##INFO=<ID=SYN,Number=0,Type=Flag,Description="Synthetic truth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chrT	1394	.	G	T	.	PASS	SYN
+chrT	7150	.	C	T	.	PASS	SYN
+chrT	8532	.	C	A	.	PASS	SYN
+chrT	17674	.	T	C	.	PASS	SYN
+chrT	20813	.	T	G	.	PASS	SYN
+chrT	21174	.	T	C	.	PASS	SYN
+chrT	24353	.	C	G	.	PASS	SYN
+chrT	26258	.	T	C	.	PASS	SYN
+chrT	26275	.	T	G	.	PASS	SYN
+chrT	26548	.	C	G	.	PASS	SYN
+chrT	26846	.	A	C	.	PASS	SYN
+chrT	27775	.	A	G	.	PASS	SYN
+chrT	28245	.	C	T	.	PASS	SYN
+chrT	30465	.	A	C	.	PASS	SYN
+chrT	30846	.	A	C	.	PASS	SYN
+chrT	31602	.	G	T	.	PASS	SYN
+chrT	43540	.	A	C	.	PASS	SYN
+chrT	45554	.	G	C	.	PASS	SYN
+chrT	46383	.	G	T	.	PASS	SYN
+chrT	49735	.	A	C	.	PASS	SYN
+chrT	53411	.	G	A	.	PASS	SYN
+chrT	54155	.	A	C	.	PASS	SYN
+chrT	54189	.	G	C	.	PASS	SYN
+chrT	57525	.	C	T	.	PASS	SYN
+chrT	58636	.	T	C	.	PASS	SYN

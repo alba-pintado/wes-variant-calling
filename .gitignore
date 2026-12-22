@@ -1,0 +1,6 @@
+results/
+logs/
+.snakemake/
+.test/data/ref.fa.*
+.test/data/ref.dict
+__pycache__/
